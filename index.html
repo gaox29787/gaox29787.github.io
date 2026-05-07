@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 高兴</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=ZCOOL+KuaiLe&display=swap');
+
+        :root {
+            --sea-blue: #5BA3C0;
+            --sea-blue-light: #87CEEB;
+            --sea-blue-dark: #2E7D9A;
+            --sea-blue-lightest: #E0F4FF;
+            --sand: #F5F5DC;
+            --cream: #FFFFFF;
+            --text-dark: #2C3E50;
+            --text-light: #5D6D7E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes floatGradient {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(2%, -2%) rotate(1deg);
+            }
+            50% {
+                transform: translate(0, 2%) rotate(0deg);
+            }
+            75% {
+                transform: translate(-2%, 0) rotate(-1deg);
+            }
+        }
+
+        @keyframes scanLines {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        body {
+            font-family: 'Press Start 2P', 'ZCOOL KuaiLe', monospace;
+            background-color: var(--sea-blue-lightest);
+            color: var(--text-dark);
+            line-height: 2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 前置加载界面 */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #2E7D9A, #5BA3C0);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .preloader::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(120, 200, 255, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(100, 150, 255, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(150, 100, 255, 0.2) 0%, transparent 60%);
+            animation: floatGradient 20s ease-in-out infinite;
+        }
+
+        .preloader::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 50px,
+                rgba(255, 255, 255, 0.03) 50px,
+                rgba(255, 255, 255, 0.03) 100px
+            );
+            animation: scanLines 10s linear infinite;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .preloader-title {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: clamp(1.5rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: #2E7D9A;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 40px;
+        }
+
+        .preloader-subtitle {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(0.6rem, 2vw, 1rem);
+            color: #2E7D9A;
+            letter-spacing: 0.3em;
+            margin-bottom: 60px;
+            animation: flicker 0.15s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .preloader-btn {
+            font-family: 'Press Start 2P', 'ZCOOL KuaiLe', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            padding: 20px 50px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 3px solid #2E7D9A;
+            color: #2E7D9A;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 4px 4px 0 #2E7D9A;
+        }
+
+        .preloader-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 #2E7D9A;
+        }
+
+        /* 加载页面 */
+        .loading-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(180deg, #1a4a5e 0%, #2E7D9A 50%, #5BA3C0 100%);
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading-page.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.05) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 2px, transparent 2px);
+            background-size: 20px 20px;
+        }
+
+        .loading-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .loading-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 50px;
+            letter-spacing: 0.2em;
+            animation: wave 1s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { 
+                transform: translateY(0);
+                opacity: 0.9;
+            }
+            25% { 
+                transform: translateY(-5px);
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(0);
+                opacity: 0.9;
+            }
+            75% { 
+                transform: translateY(5px);
+                opacity: 0.8;
+            }
+        }
+
+        .loading-title span {
+            display: inline-block;
+            animation: wave-char 1s ease-in-out infinite;
+        }
+
+        .loading-title span:nth-child(1) { animation-delay: 0s; }
+        .loading-title span:nth-child(2) { animation-delay: 0.1s; }
+        .loading-title span:nth-child(3) { animation-delay: 0.2s; }
+        .loading-title span:nth-child(4) { animation-delay: 0.3s; }
+        .loading-title span:nth-child(5) { animation-delay: 0.4s; }
+        .loading-title span:nth-child(6) { animation-delay: 0.5s; }
+        .loading-title span:nth-child(7) { animation-delay: 0.6s; }
+        .loading-title span:nth-child(8) { animation-delay: 0.7s; }
+
+        @keyframes wave-char {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 进度条 */
+        .progress-container {
+            width: 80%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.2),
+                inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, rgba(135, 206, 235, 0.8) 0%, rgba(91, 163, 192, 0.9) 50%, rgba(135, 206, 235, 0.8) 100%);
+            width: 0%;
+            transition: width 0.1s linear;
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(135, 206, 235, 0.6);
+        }
+
+        .progress-text {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 20px;
+            letter-spacing: 0.1em;
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(91, 163, 192, 0.2);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 3px solid var(--sea-blue);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--sea-blue-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.7rem;
+            padding: 8px 12px;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--sea-blue-dark);
+            border-color: var(--sea-blue);
+            background: rgba(91, 163, 192, 0.1);
+            box-shadow: 3px 3px 0 var(--sea-blue);
+        }
+
+        /* 英雄区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(180deg, var(--sea-blue) 0%, var(--sea-blue-light) 50%, var(--sea-blue-lightest) 100%);
+            position: relative;
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: var(--cream);
+            margin: 0 auto 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--sea-blue-dark);
+            box-shadow: 6px 6px 0 var(--sea-blue), 8px 8px 0 var(--sea-blue-light);
+            overflow: hidden;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero h1 {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero .subtitle {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: clamp(0.7rem, 2vw, 1rem);
+            margin-bottom: 15px;
+            color: var(--sea-blue-dark);
+        }
+
+        .hero .tagline {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: clamp(0.6rem, 1.5vw, 0.9rem);
+            margin-bottom: 50px;
+            color: var(--text-light);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* 长方形按钮 */
+        .water-drop-btn {
+            position: relative;
+            width: 160px;
+            height: 55px;
+            background: var(--cream);
+            color: var(--sea-blue-dark);
+            border: 3px solid var(--sea-blue);
+            cursor: pointer;
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 4px 4px 0 var(--sea-blue);
+            transition: all 0.3s ease;
+        }
+
+        .water-drop-btn:hover {
+            background: var(--sea-blue-lightest);
+            transform: translateY(-3px) translate(-2px, -2px);
+            box-shadow: 8px 8px 0 var(--sea-blue);
+        }
+
+        .next-button {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        /* 区域标题 */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--sea-blue-dark);
+        }
+
+        /* 关于我 */
+        #about {
+            background: var(--cream);
+        }
+
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .character-card {
+            background: var(--sea-blue-lightest);
+            border: 3px solid var(--sea-blue);
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 4px 4px 0 var(--sea-blue);
+        }
+
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 8px 8px 0 var(--sea-blue);
+        }
+
+        .character-card h3 {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            color: var(--sea-blue-dark);
+        }
+
+        .character-card p {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.6rem;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        .character-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            height: 150px;
+            overflow: hidden;
+        }
+
+        .char-img {
+            width: 120px;
+            height: 180px;
+            object-fit: contain;
+            image-rendering: pixelated;
+        }
+
+        .pixel-character .eye {
+            width: 6px;
+            height: 6px;
+            background: #1a1a1a;
+            border-radius: 50%;
+        }
+
+        .pixel-character .glasses {
+            position: absolute;
+            top: 6px;
+            left: 2px;
+            width: 32px;
+            height: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pixel-character .glasses .glass {
+            width: 13px;
+            height: 13px;
+            border: 2px solid #1a1a1a;
+            border-radius: 50%;
+        }
+
+        .pixel-character .glasses.gold .glass {
+            border-color: #d4af37;
+        }
+
+        .pixel-character .glasses .bridge {
+            width: 6px;
+            height: 2px;
+            background: #1a1a1a;
+        }
+
+        .pixel-character .glasses.gold .bridge {
+            background: #d4af37;
+        }
+
+        .pixel-character .mouth {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 3px;
+            background: #d4756a;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .pixel-character .hair {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 20px;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .character-1 .hair {
+            background: #1a1a1a;
+        }
+
+        .character-2 .hair {
+            background: #c0c0c0;
+        }
+
+        .character-3 .hair {
+            background: #4a90d9;
+            height: 15px;
+            top: 10px;
+        }
+
+        .pixel-character .body {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+        }
+
+        .pixel-character .body .torso {
+            width: 40px;
+            height: 35px;
+            background: #1a1a1a;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .pixel-character .body.formal .torso {
+            background: #2c3e50;
+        }
+
+        .pixel-character .body.hoodie .torso {
+            background: #2563eb;
+            height: 45px;
+            border-radius: 10px 10px 5px 5px;
+        }
+
+        .pixel-character .body.formal .tie {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 20px;
+            background: #e74c3c;
+        }
+
+        .pixel-character .hood {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .pixel-character .hood .hood-top {
+            width: 50px;
+            height: 20px;
+            background: #2563eb;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .pixel-character .hood .hood-front {
+            width: 40px;
+            height: 25px;
+            background: #2563eb;
+            margin: 0 auto;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .pixel-character .body .arms {
+            position: absolute;
+            top: 5px;
+            width: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .pixel-character .body .arm {
+            width: 12px;
+            height: 25px;
+            background: #1a1a1a;
+            border-radius: 3px;
+        }
+
+        .pixel-character .body.formal .arm {
+            background: #2c3e50;
+        }
+
+        .pixel-character .body.hoodie .arm {
+            background: #1d4ed8;
+            height: 35px;
+        }
+
+        .pixel-character .body .legs {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .pixel-character .body .leg {
+            width: 16px;
+            height: 25px;
+            background: #1a1a1a;
+        }
+
+        .pixel-character .body.formal .leg {
+            background: #1a252f;
+        }
+
+        .pixel-character .body .feet {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 3px;
+        }
+
+        .pixel-character .body .foot {
+            width: 14px;
+            height: 8px;
+            background: #ffdbac;
+            border-radius: 3px;
+        }
+
+        .pixel-character .body .feet.shoes .foot {
+            background: #1a1a1a;
+            border-radius: 2px;
+        }
+
+        .character-3 .body {
+            top: 45px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .about-text p {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-size: 0.75rem;
+        }
+
+        .info-card {
+            background: var(--sea-blue-lightest);
+            padding: 35px;
+            border: 3px solid var(--sea-blue);
+            box-shadow: 6px 6px 0 var(--sea-blue);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 2px dashed var(--sea-blue);
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            color: var(--sea-blue-dark);
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-weight: 700;
+        }
+
+        /* 技能卡片 */
+        #skills {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--sea-blue-lightest) 100%);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: var(--cream);
+            padding: 30px;
+            border: 3px solid var(--sea-blue);
+            box-shadow: 5px 5px 0 var(--sea-blue);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0 var(--sea-blue);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--sea-blue-dark);
+        }
+
+        .skill-desc {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.65rem;
+            line-height: 2;
+        }
+
+        /* 实习经历 */
+        #experience {
+            background: var(--cream);
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--sea-blue) 0%, var(--sea-blue-light) 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 50px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -44px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: var(--cream);
+            border: 3px solid var(--sea-blue);
+            box-shadow: 2px 2px 0 var(--sea-blue-light);
+        }
+
+        .timeline-date {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            color: var(--sea-blue-dark);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline-company {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            color: var(--sea-blue-dark);
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+        }
+
+        .timeline-desc {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            line-height: 2;
+        }
+
+        /* 校园实践 */
+        #campus {
+            background: linear-gradient(180deg, var(--sea-blue-lightest) 0%, var(--cream) 100%);
+        }
+
+        .campus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .campus-card {
+            background: var(--cream);
+            padding: 30px;
+            border: 3px solid var(--sea-blue);
+            box-shadow: 5px 5px 0 var(--sea-blue);
+        }
+
+        .campus-title {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--sea-blue-dark);
+        }
+
+        .campus-org {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.75rem;
+            margin-bottom: 10px;
+        }
+
+        .campus-period {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.65rem;
+            color: var(--sea-blue-dark);
+            margin-bottom: 12px;
+        }
+
+        .campus-desc {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.65rem;
+            line-height: 2;
+        }
+
+        /* 专业技能 */
+        #skills-section {
+            background: var(--cream);
+        }
+
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .tech-tag {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            padding: 10px 20px;
+            background: var(--sea-blue-lightest);
+            border: 2px solid var(--sea-blue);
+            font-size: 0.65rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .tech-tag:hover {
+            background: var(--sea-blue);
+            color: var(--cream);
+            transform: translateY(-2px);
+            box-shadow: 3px 3px 0 var(--sea-blue-dark);
+        }
+
+        /* 联系我 */
+        #contact {
+            background: linear-gradient(180deg, var(--sea-blue-lightest) 0%, var(--cream) 100%);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--sea-blue-dark);
+        }
+
+        .contact-info p {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--sea-blue);
+            border: 2px solid var(--sea-blue-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 2px 2px 0 var(--sea-blue-dark);
+        }
+
+        .contact-details h4 {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+            color: var(--sea-blue-dark);
+        }
+
+        .contact-details span {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+        }
+
+        .contact-form {
+            background: var(--cream);
+            padding: 40px;
+            border: 3px solid var(--sea-blue);
+            box-shadow: 6px 6px 0 var(--sea-blue);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--sea-blue-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--sea-blue);
+            background: var(--sea-blue-lightest);
+            font-size: 0.75rem;
+        }
+
+        .submit-btn {
+            position: relative;
+            width: 100%;
+            height: 70px;
+            background: var(--sea-blue);
+            color: var(--cream);
+            border: 3px solid var(--sea-blue-dark);
+            cursor: pointer;
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 35px solid transparent;
+            border-right: 35px solid transparent;
+            border-bottom: 30px solid var(--sea-blue);
+        }
+
+        .submit-btn:hover {
+            background: var(--sea-blue-light);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 0 var(--sea-blue-dark);
+        }
+
+        .submit-btn:hover::before {
+            border-bottom-color: var(--sea-blue-light);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--sea-blue-dark);
+            color: var(--cream);
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .copyright {
+            font-family: 'ZCOOL KuaiLe', 'Press Start 2P', monospace;
+            font-size: 0.65rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .about-grid,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .water-drop-btn {
+                width: 140px;
+                height: 70px;
+                font-size: 0.6rem;
+            }
+
+            .water-drop-btn::before {
+                border-left-width: 30px;
+                border-right-width: 30px;
+                border-bottom-width: 25px;
+                top: -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-subtitle">POWER</div>
+            <h1 class="preloader-title">新世纪初文科玩家</h1>
+            <button class="preloader-btn" onclick="enterWebsite()">进入游戏</button>
+        </div>
+    </div>
+
+    <div id="loadingPage" class="loading-page">
+        <div class="loading-bg"></div>
+        <div class="loading-content">
+            <h2 class="loading-title">
+                <span>L</span><span>O</span><span>A</span><span>D</span><span>I</span><span>N</span><span>G</span><span>.</span>
+            </h2>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div id="progressText" class="progress-text">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <nav style="display: none;">
+        <div class="container">
+            <div class="nav-links">
+                <a href="#home" class="active">《新世纪初文科玩家》</a>
+                <a href="#about">人物选择</a>
+                <a href="#skills">核心能力</a>
+                <a href="#experience">历史战绩</a>
+                <a href="#campus">背景故事</a>
+                <a href="#contact">开发者的话</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero" style="display: none;">
+        <div class="container hero-content">
+            <div class="story-content">
+                <p>2026年的惊蛰，一场无声的雨落遍全球。</p>
+                <p>清晨的阳光穿透云层时，写字楼里核对报表的文员突然看懂了风中飘来的絮语，大学课堂上昏昏欲睡的历史系学生指尖抚过古籍，字里行间的兵戈声竟在耳边炸响，甚至街角修鞋摊前读晚报的老人，望着社会版新闻里的纠纷，喉间涌上的不是叹息，而是能抚平躁怒的温润语调。</p>
+                <p>最初只是零星的"异常"：有人说能听见老建筑在讲述过往，有人发现写下的诗歌能让枯萎的盆栽抽出新芽，有人在辩论时，话语会凝结成具象的光带，映照着逻辑的脉络。直到三个月后，全球范围内的"文科生"——那些与文字、历史、哲学、艺术、社会科学打交道的人，都在某个瞬间觉醒了属于自己的"文心之力"。</p>
+                <p>语言系的人能拆解谎言，让真相如墨滴入水般晕开；历史系的人能触碰到物件上残留的时间碎片，窥见过去的某个切面；艺术生笔下的色彩会溢出画纸，编织出短暂的幻境；社会学者则能感知群体情绪的流动，像调音师般校准失衡的氛围。</p>
+                <p>这不是超能力的狂欢，而是文明积淀的回响。当"文心"成为连接人与世界的桥梁，那些曾被视为"无用"的知识，突然有了改变现实的重量——用古籍里的智慧化解社区矛盾，用诗歌的共情安抚创伤心灵，用历史的教训为城市规划避开暗礁。</p>
+                <p>你，或许是刚走出考场的应届毕业生，或许是在图书馆角落翻书的研究员，又或是在深夜键盘前敲下文字的普通人。当指尖第一次感受到文字流淌的温度，当目光能穿透表象看见事物的肌理，这场属于"文科生"的觉醒，正等待你用自己的方式，为这个略显粗糙的世界，添上一笔温柔而坚定的注脚。</p>
+            </div>
+            <div class="hero-buttons">
+                <button class="water-drop-btn" onclick="goToSection('about')">新手指引</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">人物选择</h2>
+            <div class="characters-grid">
+                <div class="character-card" onclick="selectCharacter(1)">
+                    <div class="character-image">
+                        <img src="https://raw.githubusercontent.com/gaox29787/my-picture/5ff0b769c6fe3ac499d7ce46de588b95e78e289f/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20260507155931_489_279.png" alt="休闲玩家" class="char-img" />
+                    </div>
+                    <h3>休闲玩家</h3>
+                    <p>黑发 · 黑框眼镜 · 黑色T恤 · 拖鞋</p>
+                </div>
+
+                <div class="character-card" onclick="selectCharacter(2)">
+                    <div class="character-image">
+                        <img src="https://raw.githubusercontent.com/gaox29787/my-picture/5ff0b769c6fe3ac499d7ce46de588b95e78e289f/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20260507155958_490_279.png" alt="职场精英" class="char-img" />
+                    </div>
+                    <h3>职场精英</h3>
+                    <p>银发 · 金丝眼镜 · 正装 · 皮鞋</p>
+                </div>
+
+                <div class="character-card" onclick="selectCharacter(3)">
+                    <div class="character-image">
+                        <img src="https://raw.githubusercontent.com/gaox29787/my-picture/5ff0b769c6fe3ac499d7ce46de588b95e78e289f/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20260507160038_491_279.png" alt="神秘旅人" class="char-img" />
+                    </div>
+                    <h3>神秘旅人</h3>
+                    <p>蓝发 · 无眼镜 · 兜帽卫衣大衣</p>
+                </div>
+            </div>
+            <div class="next-button">
+                <button class="water-drop-btn" onclick="goToSection('skills')">下一步</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">核心能力</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">💬</div>
+                    <div class="skill-name">沟通表达能力</div>
+                    <div class="skill-desc">具备出色的沟通协调能力，能够高效处理多任务。拥有丰富的跨部门沟通经验，曾在本来生活、李宁等公司实习期间，与一线工人及各职能部门进行过大量沟通交流，积累了宝贵的沟通经验。</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🤝</div>
+                    <div class="skill-name">团队协作能力</div>
+                    <div class="skill-desc">拥有丰富的团队合作与项目管理经验。担任两年班长，负责统筹协调班级大小事务；曾参与多次学生活动的策划与执行，积累了从制定计划到落地执行的全流程经验。</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🚀</div>
+                    <div class="skill-name">快速学习能力</div>
+                    <div class="skill-desc">社会学专业训练了我快速理解不同行业、不同场景的能力。面对新领域时，能够快速学习行业知识、理解业务逻辑，并将其应用到实际工作中。</div>
+                </div>
+            </div>
+            <div class="next-button">
+                <button class="water-drop-btn" onclick="goToSection('experience')">下一步</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">历史战绩</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2025年7月 - 8月</div>
+                    <h3 class="timeline-title">行政运营实习生</h3>
+                    <p class="timeline-company">隆平农业黄埔研究院</p>
+                    <p class="timeline-desc">负责日常行政事务处理，参与研究院活动策划与执行，与各部门保持良好沟通协作，提升了团队协作和事务处理能力。</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2025年3月 - 5月</div>
+                    <h3 class="timeline-title">HRBP实习生</h3>
+                    <p class="timeline-company">李宁（中国）体育用品有限公司</p>
+                    <p class="timeline-desc">积累了HR工作经验与相关知识，同时积累了大量与行政、人力，法务等职能部门的部门协调与沟通交流经验，锻炼了沟通表达能力。</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2025年1月 - 3月</div>
+                    <h3 class="timeline-title">项目运营实习生</h3>
+                    <p class="timeline-company">本来生活网（广州）</p>
+                    <p class="timeline-desc">深入广州仓货物分拣与包装的一线物流工作场景，亲自参加相关工作，并与一线工人进行了许多交流，锻炼了沟通表达能力和适应能力。</p>
+                </div>
+            </div>
+            <div class="next-button">
+                <button class="water-drop-btn" onclick="goToSection('campus')">下一步</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="campus" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">背景故事</h2>
+            <div class="campus-grid">
+                <div class="campus-card">
+                    <div class="campus-title">宣传部长</div>
+                    <div class="campus-org">南开大学学生合唱团</div>
+                    <div class="campus-period">2022/09 - 2024/06</div>
+                    <div class="campus-desc">负责官方公众号运营，撰写并设计了超过10篇公众号推送文章，每篇平均阅读量达到100次以上；策划和组织了多次校园文化活动，增强了团队凝聚力。</div>
+                </div>
+                <div class="campus-card">
+                    <div class="campus-title">学生骨干</div>
+                    <div class="campus-org">南开大学外国语学院青年志愿者中心</div>
+                    <div class="campus-period">2022/09 - 2023/09</div>
+                    <div class="campus-desc">策划"外语节"系列活动，包括南美洲、北美洲、非洲等展区项目，吸引1000余人参加；组织线上英语教学活动，负责宣传招募和人员筛选工作。</div>
+                </div>
+                <div class="campus-card">
+                    <div class="campus-title">学生骨干</div>
+                    <div class="campus-org">南开大学外国语学院文艺部</div>
+                    <div class="campus-period">2022/09 - 2023/09</div>
+                    <div class="campus-desc">全程策划并执行南开大学"蒙面歌王"活动，从筹备到落幕，确保流程顺畅无阻，吸引了800余名学生积极参与。</div>
+                </div>
+            </div>
+            <div class="next-button">
+                <button class="water-drop-btn" onclick="goToSection('skills-section')">下一步</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">专业技能</h2>
+            <div class="tech-grid">
+                <span class="tech-tag">PS</span>
+                <span class="tech-tag">剪映</span>
+                <span class="tech-tag">秀米</span>
+                <span class="tech-tag">Excel</span>
+                <span class="tech-tag">Visio</span>
+                <span class="tech-tag">PowerPoint</span>
+                <span class="tech-tag">C2驾驶证</span>
+                <span class="tech-tag">CET-6</span>
+                <span class="tech-tag">公众号运营</span>
+                <span class="tech-tag">活动策划</span>
+            </div>
+            <div class="next-button">
+                <button class="water-drop-btn" onclick="goToSection('contact')">下一步</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">开发者的话</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="avatar">
+                        <img src="https://raw.githubusercontent.com/gaox29787/my-picture/d92bb7092022f9658df557015c62430ee3ca3729/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_2026-04-29_210233_363.jpg" alt="头像" />
+                    </div>
+                    <h3>保持联系</h3>
+                    <p>如果你对我感兴趣，想要合作或交流，欢迎通过以下方式联系我。我会尽快回复你！</p>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>邮箱</h4>
+                            <span>3055767657@qq.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h4>电话</h4>
+                            <span>13902206600</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>地址</h4>
+                            <span>天津市南开区</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label>姓名</label>
+                            <input type="text" placeholder="请输入您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label>邮箱</label>
+                            <input type="email" placeholder="请输入您的邮箱" required>
+                        </div>
+                        <div class="form-group">
+                            <label>留言</label>
+                            <textarea placeholder="请输入您的留言..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">发送消息</button>
+                    </form>
+                </div>
+            </div>
+            <div class="next-button">
+                <button class="water-drop-btn" onclick="goToSection('home')">回到游戏</button>
+            </div>
+        </div>
+    </section>
+
+    <footer style="display: none;">
+        <div class="container">
+            <p class="copyright">© 2026 高兴. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function playWaveSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(80, audioContext.currentTime + 0.8);
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.8);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.8);
+        }
+
+        function enterWebsite() {
+            playWaveSound();
+            
+            const preloader = document.getElementById('preloader');
+            const loadingPage = document.getElementById('loadingPage');
+            
+            preloader.classList.add('hidden');
+            
+            setTimeout(() => {
+                preloader.style.display = 'none';
+                loadingPage.classList.add('show');
+                startLoading();
+            }, 800);
+        }
+
+        function startLoading() {
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            const loadingPage = document.getElementById('loadingPage');
+            
+            const duration = 4000;
+            const startTime = Date.now();
+            
+            function updateProgress() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const percentage = Math.round(progress * 100);
+                
+                progressFill.style.width = percentage + '%';
+                progressText.textContent = percentage + '%';
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateProgress);
+                } else {
+                    setTimeout(() => {
+                        loadingPage.classList.add('hidden');
+                        setTimeout(() => {
+                            loadingPage.style.display = 'none';
+                            showMainPage();
+                        }, 500);
+                    }, 300);
+                }
+            }
+            
+            requestAnimationFrame(updateProgress);
+        }
+
+        function showMainPage() {
+            const nav = document.querySelector('nav');
+            const sections = document.querySelectorAll('section');
+            const footer = document.querySelector('footer');
+            
+            nav.style.display = 'flex';
+            
+            sections.forEach(section => {
+                section.style.display = 'block';
+            });
+            
+            footer.style.display = 'block';
+        }
+
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const allSections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            allSections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('感谢您的留言！我会尽快与您联系。');
+            event.target.reset();
+        }
+
+        function goToSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + sectionId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function selectCharacter(characterId) {
+            const characters = document.querySelectorAll('.character-card');
+            characters.forEach((card, index) => {
+                if (index + 1 === characterId) {
+                    card.style.borderColor = '#2563eb';
+                    card.style.boxShadow = '0 0 20px rgba(37, 99, 235, 0.5)';
+                } else {
+                    card.style.borderColor = '#5BA3C0';
+                    card.style.boxShadow = '4px 4px 0 #5BA3C0';
+                }
+            });
+            
+            const characterNames = ['休闲玩家', '职场精英', '神秘旅人'];
+            alert(`您选择了：${characterNames[characterId - 1]}\n\n开始您的文科觉醒之旅吧！`);
+        }
+    </script>
+</body>
+</html>
